@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Intelligence | Enterprise Agentic AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+        
+        :root {
+            --bg-main: #fcfcfb;
+            --slate-900: #0f172a;
+            --amber-500: #f59e0b;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--slate-900);
+            line-height: 1.6;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 500px;
+        }
+
+        .matrix-row:hover {
+            background-color: #f8fafc;
+        }
+
+        .score-bar {
+            height: 6px;
+            border-radius: 3px;
+            background: #e2e8f0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .score-fill {
+            height: 100%;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .neo-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-radius: 1.5rem;
+        }
+
+        .sticky-nav {
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <nav class="sticky-nav sticky top-0 z-50 py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-white font-bold text-xl italic">A</div>
+                <div class="leading-none">
+                    <span class="block text-lg font-bold tracking-tight">AGENTIC<span class="text-amber-500">INTEL</span></span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-slate-400">Competitive Market View</span>
+                </div>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-semibold text-slate-600">
+                <a href="#landscape" class="hover:text-amber-600 transition-colors">Landscape Map</a>
+                <a href="#comparison" class="hover:text-amber-600 transition-colors">Feature Matrix</a>
+                <a href="#deepdive" class="hover:text-amber-600 transition-colors">Deep Dives</a>
+                <a href="#winning" class="hover:text-amber-600 transition-colors">The Winning Edge</a>
+            </div>
+            <div class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-bold border border-amber-200 uppercase">
+                Confidential
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12 space-y-24">
+
+        <!-- Executive Summary -->
+        <header class="max-w-3xl">
+            <h1 class="text-5xl font-bold text-slate-900 tracking-tight leading-[1.1] mb-6">
+                Market Positioning: <br>
+                <span class="text-amber-500">Beyond the Chat Wrapper</span>
+            </h1>
+            <p class="text-xl text-slate-600 leading-relaxed">
+                The enterprise market is shifting from "Query-Response" (Copilots) to "Action-Execution" (Agents). This report analyzes our standing against incumbents and disruptors, highlighting the massive white space in <strong>high-fidelity metadata integration</strong>.
+            </p>
+        </header>
+
+        <!-- Section 1: The Landscape Map -->
+        <section id="landscape" class="scroll-mt-24">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold mb-3 italic">01. Competitive Landscape Map</h2>
+                <p class="text-slate-600">Visualizing market players by technical depth and the scope of autonomous action. We occupy the "Enterprise Execution" quadrant.</p>
+            </div>
+            
+            <div class="neo-card p-8 bg-white">
+                <div id="landscapeChart" class="chart-container h-[500px]"></div>
+                <div class="mt-8 grid md:grid-cols-3 gap-6 border-t border-slate-100 pt-8">
+                    <div class="flex gap-4">
+                        <div class="w-2 h-2 rounded-full bg-blue-500 mt-2"></div>
+                        <div>
+                            <h4 class="font-bold text-sm">Incumbents (Palantir)</h4>
+                            <p class="text-xs text-slate-500">High depth, high cost, heavy services dependency.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-2 h-2 rounded-full bg-slate-800 mt-2"></div>
+                        <div>
+                            <h4 class="font-bold text-sm">Niche Disruptors (Unframe)</h4>
+                            <p class="text-xs text-slate-500">Fast deployment, focused on specific blueprints.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-2 h-2 rounded-full bg-amber-500 mt-2"></div>
+                        <div>
+                            <h4 class="font-bold text-sm">Target Zone (Us)</h4>
+                            <p class="text-xs text-slate-500">Wix-scale engineering + FDE model for bespoke execution.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Detailed Feature Comparison Matrix -->
+        <section id="comparison" class="scroll-mt-24">
+            <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <h2 class="text-3xl font-bold mb-3 italic">02. Capability Scorecard</h2>
+                    <p class="text-slate-600">A granular look at how we stack up across five key enterprise dimensions.</p>
+                </div>
+                <div class="flex gap-2 bg-slate-100 p-1 rounded-lg">
+                    <button onclick="updateMatrix('all')" id="btn-all" class="px-4 py-1.5 rounded-md text-xs font-bold transition-all bg-white shadow-sm">All Competitors</button>
+                    <button onclick="updateMatrix('direct')" id="btn-direct" class="px-4 py-1.5 rounded-md text-xs font-bold transition-all text-slate-500 hover:bg-white/50">Primary Rivals</button>
+                </div>
+            </div>
+
+            <div class="neo-card overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-widest font-bold text-slate-400">
+                                <th class="px-8 py-5">Competitor</th>
+                                <th class="px-8 py-5">Contextual Mastery</th>
+                                <th class="px-8 py-5">Deployment Speed</th>
+                                <th class="px-8 py-5">Scale Hardening</th>
+                                <th class="px-8 py-5">Pricing Flexibility</th>
+                                <th class="px-8 py-5 text-right">Market Moat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrix-body" class="divide-y divide-slate-100">
+                            <!-- JS injected rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Deep Dive Insights -->
+        <section id="deepdive" class="scroll-mt-24">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5">
+                    <h2 class="text-3xl font-bold mb-6 italic">03. Competitor Intelligence Deep-Dives</h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        Select a competitor to reveal their specific strategic profile, including their "Achilles Heel" and our tactical advantage.
+                    </p>
+                    <div class="space-y-3" id="comp-selector">
+                        <!-- Buttons injected by JS -->
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-slate-900 text-white p-10 rounded-[2.5rem] relative overflow-hidden shadow-2xl min-h-[500px]">
+                    <div id="deep-dive-content" class="relative z-10 transition-all duration-300">
+                        <!-- Content injected by JS -->
+                        <div class="flex flex-col items-center justify-center h-full text-center py-20">
+                            <div class="text-amber-500 text-5xl mb-6">⬚</div>
+                            <h3 class="text-2xl font-bold mb-2">Intelligence Ready</h3>
+                            <p class="text-slate-400">Select a competitor on the left to begin analysis.</p>
+                        </div>
+                    </div>
+                    <!-- Decorative background element -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: The Winning Edge (MAG Visualization) -->
+        <section id="winning" class="scroll-mt-24">
+            <div class="bg-amber-50 border border-amber-200 rounded-[3rem] p-8 md:p-16 flex flex-col lg:flex-row gap-16 items-center">
+                <div class="flex-1">
+                    <div class="inline-block bg-amber-500 text-white text-[10px] font-bold px-3 py-1 rounded-full mb-6 uppercase tracking-widest">Technological Superiority</div>
+                    <h2 class="text-4xl font-bold mb-6 italic leading-tight">The MAG Advantage: Why We Win the "Last Mile"</h2>
+                    <p class="text-slate-700 mb-8 text-lg">
+                        Standard RAG (Retrieval-Augmented Generation) used by most competitors provides context but lacks <strong>Factural Reasoning</strong>. Our Wix-pedigree <strong>Model Assisted Generation (MAG)</strong> architecture injects live metadata directly into the reasoning loop.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex gap-4 items-start">
+                            <div class="w-6 h-6 rounded bg-amber-500 flex items-center justify-center text-white font-bold text-xs">✓</div>
+                            <p class="text-sm font-semibold">95% Accuracy in complex cross-system reconciliation vs 83% industry average.</p>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-6 h-6 rounded bg-amber-500 flex items-center justify-center text-white font-bold text-xs">✓</div>
+                            <p class="text-sm font-semibold">Proprietary "FDE Loop" allows for weekly iteration based on real-world edge cases.</p>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-6 h-6 rounded bg-amber-500 flex items-center justify-center text-white font-bold text-xs">✓</div>
+                            <p class="text-sm font-semibold">Zero SaaS lock-in: Outcomes are delivered via custom UI on top of your existing systems.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full lg:w-1/2 bg-white p-8 rounded-[2rem] shadow-lg">
+                    <h4 class="text-center font-bold text-slate-800 mb-6">Benchmarking Accuracy: MAG vs RAG</h4>
+                    <div class="chart-container h-[300px]">
+                        <canvas id="accuracyComparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-16">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-slate-400 text-sm mb-4 tracking-widest uppercase">Internal Use Only — Strategic Planning 2026</p>
+            <div class="flex justify-center gap-12 text-slate-300 font-bold text-2xl opacity-40 grayscale">
+                <span>WIX PEDIGREE</span>
+                <span>FDE MODEL</span>
+                <span>MAG ARCHITECTURE</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA OBJECTS ---
+        const competitors = [
+            {
+                id: 'us',
+                name: 'Target Org (Us)',
+                type: 'Direct',
+                scores: [9.5, 8.5, 9.8, 9.0], // Context, Speed, Scale, Pricing
+                moat: 'MAG Architecture + Wix Scale',
+                pro: 'Deep metadata integration, battle-hardened infrastructure.',
+                con: 'Newer brand in non-Wix enterprise sectors.',
+                strategy: 'Aggressive Outcome-based POCs to prove 95% accuracy advantage.',
+                color: '#f59e0b'
+            },
+            {
+                id: 'palantir',
+                name: 'Palantir AIP',
+                type: 'Direct',
+                scores: [9.0, 4.0, 9.5, 2.0],
+                moat: 'FDE Pioneer / Gov Pedigree',
+                pro: 'Unmatched global credibility and security standards.',
+                con: 'Extreme cost and heavy vendor lock-in.',
+                strategy: 'Position as the "Agile & Accessible" alternative for commercial enterprise.',
+                color: '#3b82f6'
+            },
+            {
+                id: 'unframe',
+                name: 'Unframe.ai',
+                type: 'Direct',
+                scores: [7.5, 9.5, 6.0, 8.5],
+                moat: 'Blueprint-Ready OS',
+                pro: 'Fast time-to-value with predefined industry blueprints.',
+                con: 'Limited to "low-hanging fruit" workflows; lacks deep infra customization.',
+                strategy: 'Highlight our "Infinite Customization" for complex, bespoke flows.',
+                color: '#1e293b'
+            },
+            {
+                id: 'wonderful',
+                name: 'Wonderful.ai',
+                type: 'Niche',
+                scores: [6.5, 8.0, 7.5, 7.0],
+                moat: 'CX Domain Domination',
+                pro: 'Massive funding; exceptional at voice and support automation.',
+                con: 'Siloed to customer-facing apps; weak on back-office orchestration.',
+                strategy: 'Win the "Cross-Department" narrative where they are absent.',
+                color: '#6366f1'
+            },
+            {
+                id: 'tribal',
+                name: 'Tribal',
+                type: 'Niche',
+                scores: [8.5, 7.0, 5.0, 9.0],
+                moat: 'Knowledge Fabric Tech',
+                pro: 'Excellent at semantic data mapping and metadata capture.',
+                con: 'Early stage; lacks the scale-testing of a production-grade stack.',
+                strategy: 'Focus on our Wix-pedigree "Production Hardening" vs their research tech.',
+                color: '#10b981'
+            }
+        ];
+
+        // --- CHART: LANDSCAPE MAP ---
+        function initLandscape() {
+            const data = competitors.map(c => ({
+                x: [c.scores[2]], // Scale Hardening as Technical Depth
+                y: [c.scores[0]], // Contextual Mastery as Scope
+                mode: 'markers+text',
+                type: 'scatter',
+                name: c.name,
+                text: [c.name],
+                textposition: 'top center',
+                marker: { 
+                    size: c.id === 'us' ? 25 : 18, 
+                    color: c.color,
+                    opacity: 0.8,
+                    line: { width: 2, color: 'white' }
+                }
+            }));
+
+            const layout = {
+                xaxis: { title: 'Technical Depth / Scale Hardening', range: [0, 11], gridcolor: '#f1f5f9' },
+                yaxis: { title: 'Scope of Autonomy / Contextual Mastery', range: [0, 11], gridcolor: '#f1f5f9' },
+                margin: { t: 20, b: 50, l: 60, r: 20 },
+                hovermode: 'closest',
+                showlegend: false,
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                font: { family: 'Outfit', size: 11 }
+            };
+
+            Plotly.newPlot('landscapeChart', data, layout, { responsive: true, displayModeBar: false });
+        }
+
+        // --- MATRIX: TABLE UPDATER ---
+        function updateMatrix(filter = 'all') {
+            const body = document.getElementById('matrix-body');
+            const filtered = filter === 'direct' ? competitors.filter(c => c.type === 'Direct') : competitors;
+            
+            // UI Button state
+            document.getElementById('btn-all').className = filter === 'all' ? 'px-4 py-1.5 rounded-md text-xs font-bold transition-all bg-white shadow-sm' : 'px-4 py-1.5 rounded-md text-xs font-bold transition-all text-slate-500 hover:bg-white/50';
+            document.getElementById('btn-direct').className = filter === 'direct' ? 'px-4 py-1.5 rounded-md text-xs font-bold transition-all bg-white shadow-sm' : 'px-4 py-1.5 rounded-md text-xs font-bold transition-all text-slate-500 hover:bg-white/50';
+
+            body.innerHTML = filtered.map(c => `
+                <tr class="matrix-row transition-all duration-300">
+                    <td class="px-8 py-6">
+                        <span class="block font-bold text-slate-900">${c.name}</span>
+                        <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">${c.type} Player</span>
+                    </td>
+                    <td class="px-8 py-6 w-48">
+                        <div class="score-bar"><div class="score-fill" style="width: ${c.scores[0]*10}%; background-color: ${c.color}"></div></div>
+                    </td>
+                    <td class="px-8 py-6 w-48">
+                        <div class="score-bar"><div class="score-fill" style="width: ${c.scores[1]*10}%; background-color: ${c.color}"></div></div>
+                    </td>
+                    <td class="px-8 py-6 w-48">
+                        <div class="score-bar"><div class="score-fill" style="width: ${c.scores[2]*10}%; background-color: ${c.color}"></div></div>
+                    </td>
+                    <td class="px-8 py-6 w-48">
+                        <div class="score-bar"><div class="score-fill" style="width: ${c.scores[3]*10}%; background-color: ${c.color}"></div></div>
+                    </td>
+                    <td class="px-8 py-6 text-right font-bold text-xs italic text-slate-500">
+                        ${c.moat}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // --- DEEP DIVE: INTERACTION ---
+        function initDeepDive() {
+            const selector = document.getElementById('comp-selector');
+            selector.innerHTML = competitors.map(c => `
+                <button onclick="showDeepDive('${c.id}')" id="sel-${c.id}" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-white transition-all group flex justify-between items-center bg-stone-50/50">
+                    <div>
+                        <span class="block font-bold text-slate-800">${c.name}</span>
+                        <span class="text-[10px] text-slate-400 uppercase font-bold">${c.moat}</span>
+                    </div>
+                    <span class="opacity-0 group-hover:opacity-100 transition-opacity text-amber-500">→</span>
+                </button>
+            `).join('');
+        }
+
+        function showDeepDive(id) {
+            const c = competitors.find(x => x.id === id);
+            const container = document.getElementById('deep-dive-content');
+            
+            // Style update for active selector
+            document.querySelectorAll('#comp-selector button').forEach(b => b.classList.remove('ring-2', 'ring-amber-400', 'bg-white'));
+            document.getElementById('sel-' + id).classList.add('ring-2', 'ring-amber-400', 'bg-white');
+
+            container.style.opacity = 0;
+            container.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="space-y-8">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-4xl font-bold italic mb-2" style="color: ${c.color}">${c.name}</h3>
+                                <div class="flex gap-2">
+                                    <span class="bg-white/10 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-widest">${c.type} Rival</span>
+                                </div>
+                            </div>
+                            <div class="text-6xl opacity-10 font-bold italic mono-font">0${competitors.indexOf(c) + 1}</div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                                <h4 class="text-amber-500 font-bold uppercase text-[10px] tracking-[0.2em] mb-4">The Advantage</h4>
+                                <p class="text-sm leading-relaxed text-slate-300">${c.pro}</p>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                                <h4 class="text-red-400 font-bold uppercase text-[10px] tracking-[0.2em] mb-4">Achilles Heel</h4>
+                                <p class="text-sm leading-relaxed text-slate-300">${c.con}</p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-white/10 pt-8">
+                            <h4 class="text-white font-bold mb-4">Winning Strategy</h4>
+                            <div class="p-6 rounded-2xl bg-amber-500/10 border border-amber-500/30">
+                                <p class="text-lg text-amber-100 font-medium italic">"${c.strategy}"</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.style.opacity = 1;
+                container.style.transform = 'translateY(0)';
+            }, 200);
+        }
+
+        // --- CHART: ACCURACY BENCHMARK ---
+        function initAccuracyChart() {
+            const ctx = document.getElementById('accuracyComparisonChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Data Retrieval', 'API Execution', 'Logic Reasoning', 'Hallucination Check'],
+                    datasets: [
+                        {
+                            label: 'Standard RAG (Competitors)',
+                            data: [88, 75, 70, 82],
+                            backgroundColor: '#cbd5e1',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Our MAG Architecture',
+                            data: [98, 95, 94, 96],
+                            backgroundColor: '#f59e0b',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { family: 'Outfit', size: 10 } } }
+                    },
+                    scales: {
+                        y: { beginAtZero: false, min: 60, max: 100, grid: { color: '#f1f5f9' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // --- INITIALIZATION ---
+        window.onload = () => {
+            initLandscape();
+            updateMatrix();
+            initDeepDive();
+            initAccuracyChart();
+            // Show 'Us' by default in deep dive
+            showDeepDive('us');
+        };
+    </script>
+</body>
+</html>
